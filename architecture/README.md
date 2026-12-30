@@ -12,73 +12,90 @@ The architecture is designed to host a web application with controlled network a
 
 ```mermaid
 flowchart TB
+    Client((Web Users))
     Internet((Internet))
-    IGW[Internet Gateway]
-    User[Application Users]
+    Gateway[Internet Gateway]
 
-    subgraph AWS["AWS Cloud – ap-south-1"]
-        subgraph VPC["enterprise-project-vpc – 10.20.0.0/16"]
+    Client --> Internet
 
-            subgraph AZA["Availability Zone – ap-south-1a"]
-                subgraph PUBA["Public Subnet A – 10.20.1.0/24"]
-                    ALB_A[Application Load Balancer]
-                    Bastion[Bastion Host]
-                    NAT[NAT Gateway]
+    subgraph CLOUD["AWS Cloud - Mumbai Region ap-south-1"]
+        subgraph NETWORK["aws-production-vpc - 10.20.0.0/16"]
+
+            subgraph ZONE1["Availability Zone - ap-south-1a"]
+                subgraph PUBLIC1["Public Subnet - 10.20.1.0/24"]
+                    LoadBalancer[Application Load Balancer]
+                    JumpServer[Bastion EC2 Instance]
+                    NAT_A[NAT Gateway A]
                 end
 
-                subgraph PRIA["Private Subnet A – 10.20.11.0/24"]
-                    AppA[Application EC2 – AZ A]
-                    EBS[EBS Volume]
-                end
-            end
-
-            subgraph AZB["Availability Zone – ap-south-1b"]
-                subgraph PUBB["Public Subnet B – 10.20.2.0/24"]
-                    ALB_B[Application Load Balancer]
-                end
-
-                subgraph PRIB["Private Subnet B – 10.20.12.0/24"]
-                    AppB[Application EC2 – AZ B]
+                subgraph PRIVATE1["Private Subnet - 10.20.11.0/24"]
+                    WebServerA[Web Application EC2 - AZ 1a]
+                    DiskA[(EBS Storage - Server A)]
                 end
             end
 
-            ALB_A --> AppA
-            ALB_B --> AppB
-            Bastion -. SSH administration .-> AppA
-            Bastion -. SSH administration .-> AppB
-            AppA --- EBS
+            subgraph ZONE2["Availability Zone - ap-south-1b"]
+                subgraph PUBLIC2["Public Subnet - 10.20.2.0/24"]
+                    NAT_B[NAT Gateway B]
+                end
 
-            EFS[(Amazon EFS – Shared Storage)]
-            AppA --- EFS
-            AppB --- EFS
+                subgraph PRIVATE2["Private Subnet - 10.20.12.0/24"]
+                    WebServerB[Web Application EC2 - AZ 1b]
+                    DiskB[(EBS Storage - Server B)]
+                end
+            end
 
-            RDS[(Amazon RDS – MySQL)]
-            AppA --> RDS
-            AppB --> RDS
+            LoadBalancer --> WebServerA
+            LoadBalancer --> WebServerB
+
+            JumpServer -. Secure SSH .-> WebServerA
+            JumpServer -. Secure SSH .-> WebServerB
+
+            WebServerA --- DiskA
+            WebServerB --- DiskB
+
+            SharedStorage[(Amazon EFS - Shared Application Data)]
+            Database[(Amazon RDS - MySQL Database)]
+
+            WebServerA --> SharedStorage
+            WebServerB --> SharedStorage
+
+            WebServerA --> Database
+            WebServerB --> Database
         end
 
-        S3[(Amazon S3 – Application Files and Backups)]
-        TrailS3[(S3 – CloudTrail Logs)]
-        CW[Amazon CloudWatch]
-        SNS[Amazon SNS – Email Notifications]
-        Trail[ AWS CloudTrail ]
+        subgraph STORAGE["AWS Storage and Backup Services"]
+            ApplicationS3[(Amazon S3 - Application Assets)]
+            BackupS3[(Amazon S3 - Backup Repository)]
+        end
 
-        AppA -. Application files and backups .-> S3
-        AppB -. Application files and backups .-> S3
-        CW --> SNS
-        Trail --> TrailS3
+        subgraph MONITORING["AWS Monitoring and Security Services"]
+            Monitoring[Amazon CloudWatch]
+            Alerts[Amazon SNS - Alert Notifications]
+            Audit[AWS CloudTrail]
+            LogsS3[(S3 - Audit Log Storage)]
+        end
+
+        WebServerA -. Application Files .-> ApplicationS3
+        WebServerB -. Application Files .-> ApplicationS3
+
+        Database -. Database Backup .-> BackupS3
+        DiskA -. Volume Backup .-> BackupS3
+        DiskB -. Volume Backup .-> BackupS3
+
+        Monitoring --> Alerts
+        Audit --> LogsS3
     end
 
-    User --> Internet
-    Internet --> IGW
-    IGW --> ALB_A
-    IGW --> ALB_B
-    IGW --> Bastion
-    AppA -. Outbound internet via NAT .-> NAT
-    AppB -. Outbound internet via NAT .-> NAT
-    NAT --> IGW
-```
+    Internet --> Gateway
+    Gateway --> LoadBalancer
 
+    WebServerA -. Outbound Traffic .-> NAT_A
+    WebServerB -. Outbound Traffic .-> NAT_B
+
+    NAT_A --> Gateway
+    NAT_B --> Gateway
+```
 ## 3. AWS Region and VPC Configuration
 
 | Configuration | Value |
