@@ -268,7 +268,7 @@ Expected result: EFS is mounted at `/efs` on the intended application instances.
 ### S3
 
 ```bash
-aws s3 ls s3://enterprise-project-yash-2026/
+aws s3 ls s3://enterprise-project-rushi-2026/
 ```
 
 Expected result: authorized access lists the bucket objects.
