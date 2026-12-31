@@ -16,7 +16,7 @@ flowchart TB
     Backup[Backup-Related Objects]
 
     subgraph S3["Amazon S3"]
-        Bucket["enterprise-project-yash-2026"]
+        Bucket["enterprise-project-rushi-2026"]
         Versioning[Object Versioning]
         Encryption[SSE-S3 Encryption]
         Objects[Stored Objects]
@@ -34,7 +34,7 @@ flowchart TB
 | Configuration | Project Value |
 |---|---|
 | Service | Amazon S3 |
-| Bucket name | enterprise-project-yash-2026 |
+| Bucket name | enterprise-project-rushi-2026 |
 | AWS Region | ap-south-1 |
 | Object ownership | Bucket owner enforced |
 | ACLs | Disabled |
@@ -95,33 +95,33 @@ SSE-S3 encrypts objects at rest using keys managed by Amazon S3.
 Using the AWS CLI:
 
 ```bash
-aws s3 ls s3://enterprise-project-yash-2026/
+aws s3 ls s3://enterprise-project-rushi-2026/
 ```
 
 ### Upload an object
 
 ```bash
-aws s3 cp index.html s3://enterprise-project-yash-2026/
+aws s3 cp index.html s3://enterprise-project-rushi-2026/
 ```
 
 ### Download an object
 
 ```bash
-aws s3 cp s3://enterprise-project-yash-2026/index.html ./downloaded-index.html
+aws s3 cp s3://enterprise-project-rushi-2026/index.html ./downloaded-index.html
 ```
 
 ### List bucket versioning
 
 ```bash
 aws s3api get-bucket-versioning \
-  --bucket enterprise-project-yash-2026
+  --bucket enterprise-project-rushi-2026
 ```
 
 ### Check bucket encryption
 
 ```bash
 aws s3api get-bucket-encryption \
-  --bucket enterprise-project-yash-2026
+  --bucket enterprise-project-rushi-2026
 ```
 
 These AWS CLI commands require an appropriately configured AWS identity and permissions.
