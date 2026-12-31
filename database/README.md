@@ -128,7 +128,7 @@ CREATE TABLE employees (
 
 ```sql
 INSERT INTO employees (name, department)
-VALUES ('Yash', 'Cloud Engineering');
+VALUES ('rushi', 'design');
 ```
 
 ### Retrieve Data
