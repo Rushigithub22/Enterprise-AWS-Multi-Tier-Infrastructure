@@ -219,7 +219,7 @@ The project uses an S3 bucket for application files and backup-related objects.
 
 | Setting | Value |
 |---|---|
-| Bucket | enterprise-project-yash-2026 |
+| Bucket | enterprise-project-rushi-2026 |
 | AWS Region | ap-south-1 |
 | Object ownership | ACLs disabled |
 | Block Public Access | Enabled |
@@ -234,7 +234,7 @@ flowchart TB
     Backup[Backup-Related Objects]
 
     subgraph S3["Amazon S3"]
-        Bucket[enterprise-project-yash-2026]
+        Bucket[enterprise-project-rushi-2026]
         Versioning[Object Versioning]
         Encryption[SSE-S3 Encryption]
     end
@@ -268,19 +268,19 @@ Bucket ownership settings use bucket-owner-enforced object ownership, disabling 
 Check bucket contents using the AWS CLI:
 
 ```bash
-aws s3 ls s3://enterprise-project-yash-2026/
+aws s3 ls s3://enterprise-project-rushi-2026/
 ```
 
 Upload a sample file:
 
 ```bash
-aws s3 cp index.html s3://enterprise-project-yash-2026/
+aws s3 cp index.html s3://enterprise-project-rushi-2026/
 ```
 
 List uploaded objects:
 
 ```bash
-aws s3 ls s3://enterprise-project-yash-2026/
+aws s3 ls s3://enterprise-project-rushi-2026/
 ```
 
 These commands require an appropriately configured AWS identity and permissions.
