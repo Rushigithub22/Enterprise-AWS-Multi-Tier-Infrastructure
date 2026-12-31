@@ -222,4 +222,4 @@ The following are potential improvements, not claims about the current implement
 **Project:** Enterprise AWS Cloud Infrastructure and Multi-Tier Application Deployment  
 **AWS Region:** ap-south-1  
 **Auto Scaling Group:** enterprise-project-asg  
-**Documentation Status:** In Progress
+**Documentation Status:** Done
